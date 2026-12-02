@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dos landings de demostración: una corporativa de salud y una de belleza y bienestar. Portafolio para propuestas de diseño web.">
+  <title>Demos de landing | Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1a2332; --muted:#5c6570; --paper:#f4f1eb; --line:#d8d5ce; --navy:#0c1b33; --gold:#9a753d; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"IBM Plex Sans",system-ui,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+    h1,h2 { font-family:"Source Serif 4",Georgia,serif; font-weight:600; letter-spacing:-0.02em; line-height:1.15; }
+    .wrap { width:min(980px, calc(100% - 2rem)); margin: 3.5rem auto 4rem; }
+    .kicker { letter-spacing:.14em; text-transform:uppercase; font-size:.78rem; color:var(--gold); font-weight:600; margin:0 0 .6rem; }
+    h1 { font-size:clamp(2rem,5vw,3rem); margin:0 0 1rem; }
+    .lead { color:var(--muted); max-width:38rem; margin:0 0 2.4rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+    a.card { display:block; text-decoration:none; color:inherit; background:#fffcf8; border:1px solid var(--line); overflow:hidden; }
+    a.card:hover { border-color:var(--navy); }
+    a.card img { width:100%; height:200px; object-fit:cover; }
+    a.card .body { padding:1.2rem 1.2rem 1.4rem; }
+    a.card h2 { margin:0 0 .4rem; font-size:1.5rem; }
+    a.card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .tag { display:inline-block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:.35rem; font-weight:600; }
+    footer { margin-top:2.5rem; color:var(--muted); font-size:.9rem; }
+    @media (max-width:700px){ .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="kicker">Portafolio de demostración</p>
+    <h1>Dos landings, listas para mostrar en una propuesta.</h1>
+    <p class="lead">Sitios de una sola página, adaptables a celular y escritorio, con HTML, CSS y un poco de JavaScript. El contenido de testimonio y los precios de AltoSur son de ejemplo. SerenaSkin usa precios y condiciones reales de la marca, y marca sus testimonios como ejemplo.</p>
+    <div class="grid">
+      <a class="card" href="altosur/index.html">
+        <img src="altosur/images/oficina.jpg" alt="Vista de la landing corporativa AltoSur: oficina contemporánea en tonos azul profundo.">
+        <div class="body">
+          <div class="tag">Corporativa · salud</div>
+          <h2>AltoSur Consultores</h2>
+          <p>Estética médica y sobria (azul marino, blanco y oro suave). Servicios, enfoque, planes de ejemplo, formulario, botón de WhatsApp y agenda de demostración.</p>
+        </div>
+      </a>
+      <a class="card" href="serenaskin/index.html">
+        <img src="serenaskin/images/banio.jpg" alt="Vista de la landing SerenaSkin: baño sereno con tina y planta.">
+        <div class="body">
+          <div class="tag">Belleza y bienestar</div>
+          <h2>SerenaSkin</h2>
+          <p>Marca chilena de rituales en casa. Rosa suave y verde salvia, productos en CLP, plazos de envío y testimonios claramente etiquetados como ejemplo.</p>
+        </div>
+      </a>
+    </div>
+    <footer>Estos sitios son material de portafolio. No representan un recinto de salud real ni procesan compras.</footer>
+  </div>
+</body>
+</html>

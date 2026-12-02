@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sitio de demostración: landing corporativa para AltoSur Consultores, una consultora ficticia de gestión para instituciones de salud en Chile.">
+  <title>AltoSur Consultores | Gestión para instituciones de salud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c1b33;
+      --navy-2: #152844;
+      --ink: #1a2332;
+      --muted: #5c6570;
+      --line: #d8d5ce;
+      --paper: #f4f1eb;
+      --white: #fffcf8;
+      --gold: #b08a4f;
+      --gold-2: #9a753d;
+      --focus: #2a6f97;
+      --ok: #1f6b4a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: var(--navy); }
+    h1, h2, h3, .brand-name, .plan-price {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .demo-banner {
+      background: var(--navy);
+      color: #f0ebe3;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 0.55rem 1rem;
+    }
+    .demo-banner strong { color: #e8c98a; font-weight: 600; }
+    header.nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(244, 241, 235, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4.1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none; color: var(--navy);
+    }
+    .mark {
+      width: 34px; height: 34px; flex: none;
+    }
+    .brand-name { font-size: 1.15rem; font-weight: 600; }
+    .brand-name span { display: block; font-family: "IBM Plex Sans", sans-serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    nav.links { display: flex; gap: 1.35rem; align-items: center; }
+    nav.links a {
+      text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 500;
+    }
+    nav.links a:hover { color: var(--gold-2); }
+    nav.links a.btn { color: var(--white); }
+    nav.links a.btn:hover { color: var(--white); background: var(--navy-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.45rem;
+      background: var(--navy); color: var(--white);
+      text-decoration: none; border: 0;
+      font: inherit; font-size: 0.95rem; font-weight: 500;
+      padding: 0.8rem 1.25rem; border-radius: 2px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--navy-2); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: #c49a5c; }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,.45);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.08); }
+    .btn-line {
+      background: transparent; color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+    .btn-line:hover { background: var(--navy); color: var(--white); }
+    .menu-btn {
+      display: none; background: none; border: 0; padding: 0.4rem;
+      cursor: pointer; color: var(--navy);
+    }
+    .menu-btn svg { display: block; }
+    .hero {
+      position: relative; color: var(--white);
+      min-height: min(86vh, 720px);
+      display: grid; align-items: end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12,27,51,.45) 0%, rgba(12,27,51,.78) 58%, rgba(12,27,51,.92) 100%),
+        url("images/oficina.jpg") center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto 4.5rem;
+      max-width: 38rem;
+      justify-self: start;
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+      margin-bottom: 4.2rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: #e8c98a; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      color: #fffcf8; font-size: clamp(2.1rem, 5vw, 3.6rem);
+      margin: 0 0 1rem; max-width: 14ch; font-weight: 600;
+    }
+    .hero p.lead {
+      margin: 0 0 1.8rem; max-width: 36rem;
+      font-size: 1.12rem; color: #e8e4dc;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    section { padding: 4.5rem 0; }
+    .sec-head { max-width: 38rem; margin-bottom: 2.4rem; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin: 0 0 0.7rem; }
+    .sec-head p { margin: 0; color: var(--muted); }
+    .kicker {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-2); margin: 0 0 0.55rem;
+    }
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 1.5rem 1.4rem 1.4rem;
+    }
+    .card .num {
+      font-family: "Source Serif 4", serif;
+      color: var(--gold-2); font-size: 1.15rem; margin-bottom: 0.6rem;
+    }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.28rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .split {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem;
+      align-items: center;
+    }
+    .split img {
+      width: 100%; height: 100%; max-height: 520px; object-fit: cover;
+    }
+    .steps { display: grid; gap: 1.3rem; margin-top: 1.5rem; }
+    .step { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; }
+    .step i {
+      font-style: normal;
+      width: 2rem; height: 2rem; border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold-2);
+      display: grid; place-items: center;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .step h3 { margin: 0 0 0.2rem; font-size: 1.15rem; }
+    .step p { margin: 0; color: var(--muted); }
+    .quotes { background: var(--navy); color: #e8e4dc; }
+    .quotes h2, .quotes .kicker { color: #e8c98a; }
+    .quotes h2 { color: #fffcf8; }
+    .quote-note {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid #e8c98a; color: #e8c98a;
+      padding: 0.2rem 0.5rem; margin-bottom: 0.9rem;
+    }
+    .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .quote {
+      background: #152844; padding: 1.4rem 1.25rem;
+      border-top: 2px solid var(--gold);
+    }
+    .quote p { margin: 0 0 1rem; color: #f0ebe3; }
+    .quote footer { font-size: 0.88rem; color: #b9b3a8; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .plan {
+      background: var(--white); border: 1px solid var(--line);
+      padding: 1.6rem 1.4rem; display: flex; flex-direction: column;
+    }
+    .plan.featured { border-color: var(--navy); box-shadow: 0 12px 30px rgba(12,27,51,.08); }
+    .plan h3 { margin: 0 0 0.35rem; font-size: 1.35rem; }
+    .plan-price { font-size: 1.8rem; margin: 0.4rem 0 0.2rem; }
+    .plan-price small { font-family: "IBM Plex Sans", sans-serif; font-size: 0.85rem; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+    .plan ul { margin: 1rem 0 1.4rem; padding: 0; list-style: none; flex: 1; }
+    .plan li { padding: 0.35rem 0 0.35rem 1.1rem; position: relative; color: var(--muted); }
+    .plan li::before { content: ""; width: 7px; height: 7px; background: var(--gold); position: absolute; left: 0; top: 0.75rem; }
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: start; }
+    form { display: grid; gap: 0.85rem; }
+    label { font-size: 0.88rem; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; margin-top: 0.3rem; padding: 0.75rem 0.8rem;
+      border: 1px solid var(--line); background: var(--white);
+      font: inherit; color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus, .btn:focus-visible, a:focus-visible, .menu-btn:focus-visible {
+      outline: 2px solid var(--focus); outline-offset: 2px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .form-ok {
+      display: none; background: #e8f4ee; color: var(--ok);
+      border: 1px solid #b7dcc9; padding: 0.9rem 1rem;
+    }
+    .form-ok.show { display: block; }
+    .side-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+    .wa, .cal {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      text-decoration: none; font-weight: 500; font-size: 0.92rem;
+      padding: 0.7rem 0.95rem; border: 1px solid var(--line); background: var(--white);
+    }
+    .wa { color: #146c45; }
+    .note { font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
+    footer.site {
+      background: var(--navy); color: #c9c3b8;
+      padding: 2.2rem 0 1.6rem; font-size: 0.88rem;
+    }
+    footer.site a { color: #e8c98a; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .credits { margin-top: 1.2rem; color: #9a948a; font-size: 0.8rem; }
+    .float-wa {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 15;
+      background: #146c45; color: white; text-decoration: none;
+      width: 3.2rem; height: 3.2rem; border-radius: 50%;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    .float-wa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    @media (max-width: 860px) {
+      .menu-btn { display: block; }
+      nav.links {
+        display: none; position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start;
+        padding: 0.8rem 1.2rem 1.2rem; gap: 0.85rem;
+      }
+      nav.links.open { display: flex; }
+      .services, .quote-grid, .plans, .split, .contact-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero { min-height: 92vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">Sitio de <strong>demostración</strong> · contenido de ejemplo para un portafolio de diseño web · no es una empresa real</div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#inicio">
+        <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" fill="#0c1b33"/>
+          <path d="M5 26 L17 8.5 L29 26h-5.2L17 14.8 10.2 26H5z" fill="#e8c98a"/>
+        </svg>
+        <div class="brand-name">AltoSur<span>Consultores</span></div>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <nav class="links" id="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#planes">Planes</a>
+        <a class="btn" href="#contacto">Conversemos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-bg" role="img" aria-label="Oficina contemporánea con pasillo acristalado, iluminación cálida y muros azul profundo."></div>
+    <div class="hero-content">
+      <p class="eyebrow">Consultora en gestión de salud</p>
+      <h1>Orden y claridad para clínicas y centros de diagnóstico</h1>
+      <p class="lead">Acompañamos a equipos directivos a organizar procesos, información y calidad. Un trabajo cercano, en un lenguaje que se entiende.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#contacto">Agendar una conversación</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Qué hacemos</p>
+        <h2>Cuatro frentes, un mismo objetivo: que el equipo trabaje con más claridad.</h2>
+        <p>Pensado para clínicas, centros de diagnóstico por imágenes y equipos de dirección que necesitan ordenar lo cotidiano, no un discurso vacío.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>Procesos clínicos y operativos</h3>
+          <p>Levantamos cómo se trabaja hoy, detectamos fricción y proponemos un flujo más simple, acordado con quienes lo viven cada día.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Calidad y mejora continua</h3>
+          <p>Apoyamos la preparación de estándares, auditorías internas y planes de mejora, sin jerga innecesaria y con responsables claros.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Información y reportes</h3>
+          <p>Ordenamos indicadores, tableros y reportes para que la dirección vea lo relevante a tiempo y pueda tomar decisiones con respaldo.</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>Acompañamiento a equipos</h3>
+          <p>Capacitaciones breves y sesiones de trabajo conjunto, para que el cambio no quede solo en un documento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="enfoque" style="padding-top:0">
+    <div class="wrap split">
+      <img src="images/sala.jpg" alt="Sala de reuniones con mesa de madera, sillas rosas y gran ventanal, luz natural de tarde." width="1400" height="935">
+      <div>
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>Poco teatro, mucho oficio.</h2>
+        <p style="color:var(--muted);margin:0.6rem 0 0">Nos integramos al ritmo de su institución. Primero entendemos el contexto, después proponemos y recién entonces ejecutamos juntos.</p>
+        <div class="steps">
+          <div class="step">
+            <i>1</i>
+            <div>
+              <h3>Escuchamos</h3>
+              <p>Reunión inicial, revisión de documentos y conversaciones con las personas clave. Sin compromiso de continuidad.</p>
+            </div>
+          </div>
+          <div class="step">
+            <i>2</i>
+            <div>
+              <h3>Ordenamos</h3>
+              <p>Un diagnóstico breve, prioridades y un plan de trabajo con plazos reales, escrito en un lenguaje que se puede compartir con el equipo.</p>
+            </div>
+          </div>
+          <div class="step">
+            <i>3</i>
+            <div>
+              <h3>Acompañamos</h3>
+              <p>Sesiones periódicas, seguimiento de acuerdos y ajustes. Usted decide el ritmo y el alcance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quotes" id="testimonios">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Voces</p>
+        <h2>Lo que diría un equipo después de un trabajo bien hecho.</h2>
+        <span class="quote-note">Ejemplos de testimonio · contenido de muestra</span>
+      </div>
+      <div class="quote-grid">
+        <blockquote class="quote">
+          <p>«Por fin tenemos un tablero que el equipo entiende, no una planilla que solo mira un encargado.»</p>
+          <footer>Dirección de un centro de imágenes · <em>ejemplo</em></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>«El plan de mejora dejó de ser un archivo y pasó a ser una lista corta, con responsables y fechas.»</p>
+          <footer>Encargada de calidad, clínica regional · <em>ejemplo</em></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>«Llegaron sin imponer un modelo. Primero preguntaron cómo trabajamos nosotros.»</p>
+          <footer>Subdirección médica · <em>ejemplo</em></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="planes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Planes</p>
+        <h2>Una conversación para empezar. Después, un alcance a la medida.</h2>
+        <p>Los valores a continuación son de ejemplo, en pesos chilenos, y sirven solo para mostrar una estructura de precios en esta demostración.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Conversación inicial</h3>
+          <p class="plan-price">Sin costo <small> · ejemplo</small></p>
+          <ul>
+            <li>Reunión de 45 minutos</li>
+            <li>Escucha del problema actual</li>
+            <li>Sugerencia de siguiente paso</li>
+          </ul>
+          <a class="btn btn-line" href="#contacto">Agendar</a>
+        </article>
+        <article class="plan featured">
+          <h3>Diagnóstico puntual</h3>
+          <p class="plan-price">$1.490.000 <small> CLP · ejemplo</small></p>
+          <ul>
+            <li>Levantamiento de 2 a 3 semanas</li>
+            <li>Informe de hallazgos y prioridades</li>
+            <li>Presentación al equipo directivo</li>
+          </ul>
+          <a class="btn" href="#contacto">Pedir una propuesta</a>
+        </article>
+        <article class="plan">
+          <h3>Acompañamiento</h3>
+          <p class="plan-price">$890.000 <small> CLP/mes · ejemplo</small></p>
+          <ul>
+            <li>Sesiones quincenales</li>
+            <li>Seguimiento de acuerdos</li>
+            <li>Ajustes según el ritmo del equipo</li>
+          </ul>
+          <a class="btn btn-line" href="#contacto">Conversar el alcance</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding-top:0">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="kicker">Contacto</p>
+        <h2>Cuéntenos en qué están.</h2>
+        <p style="color:var(--muted)">Escríbanos o deje sus datos. En un proyecto real este formulario llegaría a la consultora. Aquí es solo una demostración: el mensaje no se envía.</p>
+        <div class="side-actions">
+          <a class="wa" href="#contacto" id="wa-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15.05L2 22l5.12-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.04.76.78-2.96-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.55-5.53c-.25-.12-1.47-.72-1.7-.81s-.39-.12-.56.12-.64.81-.79.97-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43s.16-.25.25-.41.04-.31-.02-.43-.56-1.34-.77-1.84-.43-.42-.56-.43h-.48c-.16 0-.43.06-.65.31s-.86.84-.86 2.04.88 2.37 1 2.53 1.73 2.64 4.19 3.7c.59.25 1.04.41 1.4.52.59.18 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.19-.48-.31z"/></svg>
+            WhatsApp (demo)
+          </a>
+          <a class="cal" href="#contacto" id="cal-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            Agenda virtual (demo)
+          </a>
+        </div>
+        <p class="note">Santiago, Chile · En un sitio real irían el correo corporativo, un número de WhatsApp verificado y el enlace a su agenda.</p>
+      </div>
+      <form id="contacto-form" novalidate>
+        <div class="form-row">
+          <label>Nombre
+            <input type="text" name="nombre" autocomplete="name" required>
+          </label>
+          <label>Institución
+            <input type="text" name="institucion" autocomplete="organization">
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Correo
+            <input type="email" name="correo" autocomplete="email" required>
+          </label>
+          <label>Teléfono
+            <input type="tel" name="telefono" autocomplete="tel">
+          </label>
+        </div>
+        <label>Qué necesitan
+          <select name="motivo">
+            <option value="conversacion">Conversación inicial</option>
+            <option value="diagnostico">Diagnóstico puntual</option>
+            <option value="acompanamiento">Acompañamiento mensual</option>
+            <option value="otro">Otra consulta</option>
+          </select>
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="5" required placeholder="Cuéntenos, en pocas líneas, en qué los podemos ayudar."></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar mensaje</button>
+        <div class="form-ok" id="form-ok" role="status">Gracias. Este es un sitio de demostración, así que el mensaje no se envió. En un proyecto real, el formulario llegaría a su correo o a un servicio de contacto.</div>
+      </form>
+    </div>
+  </section>
+
+  <a class="float-wa" href="#contacto" title="WhatsApp de demostración">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15.05L2 22l5.12-1.28A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.04.76.78-2.96-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.55-5.53c-.25-.12-1.47-.72-1.7-.81s-.39-.12-.56.12-.64.81-.79.97-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43s.16-.25.25-.41.04-.31-.02-.43-.56-1.34-.77-1.84-.43-.42-.56-.43h-.48c-.16 0-.43.06-.65.31s-.86.84-.86 2.04.88 2.37 1 2.53 1.73 2.64 4.19 3.7c.59.25 1.04.41 1.4.52.59.18 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.19-.48-.31z"/></svg>
+    <span>WhatsApp (demostración)</span>
+  </a>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot">
+        <div>AltoSur Consultores · Sitio de demostración · Santiago, Chile</div>
+        <div><a href="../index.html">Volver al portafolio</a></div>
+      </div>
+      <p class="credits">Fotografía de Unsplash (licencia Unsplash), usada como material de demostración: <a href="https://images.unsplash.com/photo-1497366216548-37526070297c">oficina contemporánea</a> y <a href="https://images.unsplash.com/photo-1497366811353-6870744d04b2">sala de reuniones</a>. Tipografías Source Serif 4 e IBM Plex Sans, de Google Fonts.</p>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    const form = document.getElementById('contacto-form');
+    const ok = document.getElementById('form-ok');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      ok.classList.add('show');
+      form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+    });
+    function demoNotice(e) {
+      e.preventDefault();
+      ok.classList.add('show');
+      ok.textContent = 'Esta acción es de demostración. En un proyecto real aquí iría su WhatsApp o su agenda virtual, con el enlace que usted nos entregue.';
+      document.getElementById('contacto').scrollIntoView({behavior: 'smooth'});
+    }
+    document.getElementById('wa-btn').addEventListener('click', demoNotice);
+    document.getElementById('cal-btn').addEventListener('click', demoNotice);
+    document.querySelector('.float-wa').addEventListener('click', demoNotice);
+  </script>
+</body>
+</html>

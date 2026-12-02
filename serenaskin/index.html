@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sitio de demostración de SerenaSkin, marca chilena de belleza y bienestar. Landing de muestra para portafolio. Este formulario no realiza compras.">
+  <title>SerenaSkin | Rituales simples, en casa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f3eee6;
+      --cream-2: #faf7f2;
+      --white: #fffdf9;
+      --pink: #c48b8b;
+      --pink-2: #a56c6c;
+      --sage: #6f7d66;
+      --sage-2: #5c6a54;
+      --ink: #2c2a28;
+      --muted: #6b6560;
+      --line: #e4dbd0;
+      --focus: #6f7d66;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    body {
+      margin: 0;
+      font-family: Outfit, system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    h1, h2, h3, .logo-name, .price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    a { color: var(--sage-2); }
+    .wrap { width: min(1100px, calc(100% - 2rem)); margin-inline: auto; }
+    .demo-banner {
+      background: var(--ink); color: #f3eee6;
+      text-align: center; font-size: 0.8rem;
+      letter-spacing: 0.05em; padding: 0.55rem 1rem;
+    }
+    .demo-banner strong { color: #e3b6b6; }
+    header.nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(243,238,230,.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1100px, calc(100% - 2rem));
+      margin-inline: auto;
+      min-height: 4.2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink); }
+    .logo-mark { width: 32px; height: 32px; }
+    .logo-name { font-size: 1.45rem; font-weight: 600; line-height: 1; }
+    .logo-name small {
+      display: block; font-family: Outfit, sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--sage); font-weight: 500; margin-top: 0.15rem;
+    }
+    nav.links { display: flex; align-items: center; gap: 1.3rem; }
+    nav.links a { text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 400; }
+    nav.links a:hover { color: var(--pink-2); }
+    nav.links a.btn { color: var(--cream-2); }
+    nav.links a.btn:hover { color: var(--cream-2); background: #1a1816; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--ink); color: var(--cream-2);
+      text-decoration: none; border: 0; cursor: pointer;
+      font: inherit; font-size: 0.95rem; font-weight: 500;
+      padding: 0.85rem 1.3rem; border-radius: 999px;
+    }
+    .btn:hover { background: #1a1816; }
+    .btn-pink { background: var(--pink-2); color: #fffdf9; }
+    .btn-pink:hover { background: #8e5858; }
+    .btn-line {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    .btn-line:hover { background: var(--ink); color: var(--cream); }
+    .btn-light { background: var(--cream-2); color: var(--ink); }
+    .menu-btn { display: none; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0.4rem; }
+    .hero {
+      position: relative; min-height: min(90vh, 760px);
+      display: grid; align-items: end; overflow: hidden; color: var(--cream-2);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(44,42,40,.15) 0%, rgba(44,42,40,.35) 40%, rgba(44,42,40,.72) 100%),
+        url("images/banio.jpg") center 60%/cover no-repeat;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto 4rem;
+      max-width: 36rem;
+    }
+    .eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 500; color: #f0d4d0; margin: 0 0 0.9rem;
+    }
+    .hero h1 {
+      color: #fffdf9; font-size: clamp(2.6rem, 7vw, 4.6rem);
+      font-weight: 500; margin: 0 0 0.8rem; font-style: italic;
+    }
+    .hero .lead { margin: 0 0 1.6rem; font-size: 1.12rem; color: #f3eee6; font-weight: 300; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    section { padding: 4.6rem 0; }
+    .kicker {
+      margin: 0 0 0.5rem; font-size: 0.76rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--pink-2); font-weight: 500;
+    }
+    .sec-head { max-width: 36rem; margin-bottom: 2.3rem; }
+    .sec-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 0.7rem; font-weight: 500; }
+    .sec-head p, .muted { color: var(--muted); margin: 0; }
+    .intro-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem; align-items: center;
+    }
+    .intro-grid img { width: 100%; height: 460px; object-fit: cover; border-radius: 2px; }
+    .products { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .product {
+      background: var(--white); border: 1px solid var(--line);
+      padding: 1.5rem 1.4rem 1.5rem; display: flex; flex-direction: column;
+    }
+    .product-art {
+      height: 200px; margin: 0 0 1.2rem;
+      background: linear-gradient(180deg, #efe7dc, #e6ddd0);
+      display: grid; place-items: center; border-radius: 2px;
+    }
+    .product h3 { margin: 0 0 0.4rem; font-size: 1.7rem; font-weight: 600; }
+    .price { font-size: 1.55rem; margin: 0.3rem 0 0.8rem; color: var(--sage-2); }
+    .price small { font-family: Outfit, sans-serif; font-size: 0.8rem; color: var(--muted); letter-spacing: 0; font-weight: 400; }
+    .product p { margin: 0 0 1rem; color: var(--muted); flex: 1; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .fact {
+      background: var(--white); border: 1px solid var(--line);
+      padding: 1.3rem 1.2rem;
+    }
+    .fact h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+    .fact p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .quotes { background: #efe6dc; }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid var(--pink-2); color: var(--pink-2);
+      padding: 0.2rem 0.5rem; margin-bottom: 1rem;
+    }
+    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .quote { background: var(--white); padding: 1.4rem 1.3rem; border-left: 3px solid var(--pink); }
+    .quote p { margin: 0 0 0.8rem; font-family: "Cormorant Garamond", serif; font-size: 1.25rem; font-style: italic; }
+    .quote footer { font-size: 0.88rem; color: var(--muted); }
+    .ritual { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .ritual article { padding-top: 0.2rem; }
+    .ritual .n {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem; color: var(--pink); margin-bottom: 0.4rem;
+    }
+    .ritual h3 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+    .ritual p { margin: 0; color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.4rem; }
+    form { display: grid; gap: 0.8rem; }
+    label { font-size: 0.88rem; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; margin-top: 0.3rem; padding: 0.75rem 0.85rem;
+      border: 1px solid var(--line); background: var(--white);
+      font: inherit; color: var(--ink); border-radius: 2px;
+    }
+    input:focus, select:focus, textarea:focus, a:focus-visible, .btn:focus-visible, .menu-btn:focus-visible {
+      outline: 2px solid var(--focus); outline-offset: 2px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .form-ok {
+      display: none; background: #e8efe4; color: var(--sage-2);
+      border: 1px solid #c9d6c2; padding: 0.9rem 1rem; border-radius: 2px;
+    }
+    .form-ok.show { display: block; }
+    .note { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; }
+    footer.site {
+      background: var(--ink); color: #c9c2b8;
+      padding: 2.2rem 0 1.6rem; font-size: 0.88rem;
+    }
+    footer.site a { color: #e3b6b6; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .credits { margin-top: 1.1rem; color: #8f877e; font-size: 0.8rem; }
+    @media (max-width: 860px) {
+      .menu-btn { display: block; }
+      nav.links {
+        display: none; position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--cream); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start;
+        padding: 0.9rem 1.2rem 1.2rem; gap: 0.8rem;
+      }
+      nav.links.open { display: flex; }
+      .intro-grid, .products, .facts, .quote-grid, .ritual, .contact-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .intro-grid img { height: 300px; }
+      .hero { min-height: 88vh; }
+      .hero-bg { background-position: center 75%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">Sitio de <strong>demostración</strong> · landing de muestra para SerenaSkin · este formulario no realiza compras ni inventa ventas</div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#inicio">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="#6f7d66"/>
+          <path d="M16 7c2.8 3.4 6.5 8.2 6.5 12.1A6.5 6.5 0 1 1 9.5 19.1C9.5 15.2 13.2 10.4 16 7z" fill="#f3eee6"/>
+        </svg>
+        <div class="logo-name">SerenaSkin<small>Chile</small></div>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <nav class="links" id="menu">
+        <a href="#productos">Productos</a>
+        <a href="#ritual">Ritual</a>
+        <a href="#envio">Envío</a>
+        <a href="#voces">Voces</a>
+        <a class="btn" href="#contacto">Escribir</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-bg" role="img" aria-label="Baño sereno con tina clara, planta y toallas, luz cálida."></div>
+    <div class="hero-content">
+      <p class="eyebrow">Belleza y bienestar, desde Chile</p>
+      <h1>Rituales simples, en casa.</h1>
+      <p class="lead">Herramientas para tu rutina de piel y cuello, sin promesas imposibles. Envío a todo Chile.</p>
+      <div class="hero-actions">
+        <a class="btn btn-pink" href="#productos">Ver productos</a>
+        <a class="btn btn-light" href="#envio">Tiempos de envío</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap intro-grid">
+      <div>
+        <p class="kicker">La marca</p>
+        <h2>Cinco minutos que sí caben en el día.</h2>
+        <p class="muted" style="margin-bottom:1rem">SerenaSkin nace para quienes quieren un ritual corto, en la pieza o en el baño, con pocas piezas y un uso claro. Esta página es una landing de demostración: muestra cómo se vería la marca en un sitio propio, con los productos y condiciones que ya están definidos.</p>
+        <p class="muted">No inventamos milagros ni resultados garantizados. El cuidado se nota con constancia, no con una sola sesión.</p>
+      </div>
+      <img src="images/ritual.jpg" alt="Botella blanca de loción, toalla enrollada, vela y tulipanes rosados sobre una mesa clara." width="1200" height="800">
+    </div>
+  </section>
+
+  <section id="productos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Productos</p>
+        <h2>Dos rituales, dos precios en pesos chilenos.</h2>
+        <p>Precios de la tienda SerenaSkin, presentados aquí como muestra de una ficha clara y honesta.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <div class="product-art" aria-hidden="true">
+            <svg width="240" height="160" viewBox="0 0 240 160" fill="none" role="img" aria-label="Ilustración de un rodillo facial y una gua sha">
+              <ellipse cx="120" cy="142" rx="78" ry="7" fill="#d8cfc3"/>
+              <path d="M28 100h84" stroke="#5c6a54" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="28" cy="100" r="16" fill="#6f7d66"/>
+              <circle cx="28" cy="100" r="7" fill="#d5ddcf"/>
+              <circle cx="118" cy="100" r="13" fill="#6f7d66"/>
+              <circle cx="118" cy="100" r="6" fill="#d5ddcf"/>
+              <path d="M158 52c28 2 48 24 42 48-6 26-40 36-58 14-14-16-8-44 16-62z" fill="#8a9a7b"/>
+              <path d="M170 70c12 4 22 16 20 28" stroke="#e7eee3" stroke-width="2" stroke-linecap="round"/>
+              <path d="M186 58c6 8 8 20 2 30" stroke="#c5ceb8" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Kit rodillo facial + gua sha</h3>
+          <p class="price">$24.990 <small>CLP</small></p>
+          <p>Rodillo de doble punta y gua sha anatómica, para un ritual corto frente al espejo. El rodillo recorre el rostro; la gua sha trabaja mandíbula y pómulo, con movimientos suaves hacia arriba y afuera.</p>
+          <a class="btn btn-line" href="#contacto">Consultar este kit</a>
+        </article>
+        <article class="product">
+          <div class="product-art" aria-hidden="true">
+            <svg width="220" height="160" viewBox="0 0 220 160" fill="none">
+              <ellipse cx="110" cy="140" rx="64" ry="7" fill="#d8cfc3"/>
+              <path d="M70 118c-28-8-40-40-22-62 16-18 46-18 62-4m40 66c28-8 40-40 22-62-16-18-46-18-62-4" stroke="#c48b8b" stroke-width="16" stroke-linecap="round"/>
+              <path d="M92 58c8-14 28-14 36 0" stroke="#c48b8b" stroke-width="16" stroke-linecap="round"/>
+              <path d="M78 104c8 10 56 10 64 0" stroke="#e8cfcf" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Masajeador cervical</h3>
+          <p class="price">$48.990 <small>CLP</small></p>
+          <p>Una pieza pensada para el cuello, cuando el día se acumula en esa zona. Se usa en casa, a tu ritmo. Como con cualquier masajeador, escucha a tu cuerpo y consulta a un profesional de salud si tienes una lesión o duda.</p>
+          <a class="btn btn-line" href="#contacto">Consultar este producto</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ritual" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Ritual</p>
+        <h2>Un orden simple para el kit de rostro.</h2>
+      </div>
+      <div class="ritual">
+        <article>
+          <div class="n">01</div>
+          <h3>Limpia la piel</h3>
+          <p>Con el rostro limpio, un poco de aceite o el producto que ya uses. Sin apretar de más.</p>
+        </article>
+        <article>
+          <div class="n">02</div>
+          <h3>Rodillo primero</h3>
+          <p>Recorre el rostro hacia afuera, con pases lentos. Es el primer paso del kit.</p>
+        </article>
+        <article>
+          <div class="n">03</div>
+          <h3>Gua sha después</h3>
+          <p>La curva en la mandíbula y el pómulo, siempre hacia arriba y afuera. Lava las piezas con agua tibia y jabón suave.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="envio">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Condiciones</p>
+        <h2>Envío a Chile, con plazos dichos de frente.</h2>
+      </div>
+      <div class="facts">
+        <article class="fact">
+          <h3>12 a 25 días hábiles</h3>
+          <p>Plazo de entrega anunciado a todo Chile, después de procesar el pedido.</p>
+        </article>
+        <article class="fact">
+          <h3>Envío $4.000</h3>
+          <p>Tarifa estándar, en pesos chilenos, para despachos dentro del país.</p>
+        </article>
+        <article class="fact">
+          <h3>Garantía 30 días</h3>
+          <p>Si hay un problema con tu pedido, tienes 30 días para escribirnos y revisarlo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quotes" id="voces">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Voces</p>
+        <h2>Así se leería una opinión, cuando exista una real.</h2>
+        <span class="badge">Ejemplos de testimonio · contenido de muestra</span>
+        <p>Estos textos son de ejemplo, escritos para esta demostración. No son reseñas de clientas ni ventas comprobadas.</p>
+      </div>
+      <div class="quote-grid">
+        <blockquote class="quote">
+          <p>«Lo uso en la mañana, cinco minutos, antes del desayuno. No me prometió un milagro y por eso le creo.»</p>
+          <footer>Cliente de Santiago · <em>ejemplo</em></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>«El kit cabe en un cajón y el paso a paso es claro: rodillo primero, gua sha después.»</p>
+          <footer>Cliente de Valparaíso · <em>ejemplo</em></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="kicker">Contacto</p>
+        <h2>¿Tienes una pregunta sobre un producto?</h2>
+        <p class="muted">Este formulario es de demostración y no genera un pedido ni un cobro. En un proyecto real, el mensaje llegaría a SerenaSkin o se conectaría con la tienda.</p>
+        <p class="note">Instagram de la marca: @serenaskin_chile. Los precios de esta página corresponden a los productos activos de la tienda, en CLP.</p>
+      </div>
+      <form id="contacto-form" novalidate>
+        <div class="form-row">
+          <label>Nombre
+            <input type="text" name="nombre" autocomplete="name" required>
+          </label>
+          <label>Correo
+            <input type="email" name="correo" autocomplete="email" required>
+          </label>
+        </div>
+        <label>Te interesa
+          <select name="producto">
+            <option value="kit">Kit rodillo facial + gua sha</option>
+            <option value="cervical">Masajeador cervical</option>
+            <option value="envio">Consulta de envío</option>
+            <option value="otra">Otra consulta</option>
+          </select>
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu duda, sin compromiso."></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar mensaje</button>
+        <div class="form-ok" id="form-ok" role="status">Gracias. Este es un sitio de demostración, así que el mensaje no se envió y no se realizó ninguna compra.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot">
+        <div>SerenaSkin · Chile · Sitio de demostración</div>
+        <div><a href="../index.html">Volver al portafolio</a></div>
+      </div>
+      <p class="credits">Fotografía de Unsplash (licencia Unsplash), usada como material de demostración: <a href="https://images.unsplash.com/photo-1507652313519-d4e9174996dd">baño con tina</a> y <a href="https://images.unsplash.com/photo-1540555700478-4be289fbecef">composición con toalla y flores</a>. Las ilustraciones de producto son originales de esta demo (SVG). Tipografías Cormorant Garamond y Outfit, de Google Fonts. SerenaSkin es una marca real; esta landing es solo una muestra de diseño y no reemplaza a la tienda.</p>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    const form = document.getElementById('contacto-form');
+    const ok = document.getElementById('form-ok');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      ok.classList.add('show');
+      form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+    });
+  </script>
+</body>
+</html>
