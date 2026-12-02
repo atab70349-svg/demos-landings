@@ -14,7 +14,7 @@ Abre `index.html` en el navegador, o sirve la carpeta con cualquier servidor est
 
 ## Fotografías y tipografías
 
-Fotografías de [Unsplash](https://unsplash.com) (licencia Unsplash). Tipografías de Google Fonts (Source Serif 4, IBM Plex Sans, Cormorant Garamond y Outfit). Las ilustraciones de producto de SerenaSkin son SVG originales de esta demo.
+Fotografías de [Unsplash](https://unsplash.com) (licencia Unsplash), cargadas desde su CDN. Tipografías de Google Fonts (Source Serif 4, IBM Plex Sans, Cormorant Garamond y Outfit). Las ilustraciones de producto de SerenaSkin son SVG originales de esta demo.
 
 ## Aviso
 
