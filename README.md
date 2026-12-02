@@ -2,6 +2,12 @@
 
 Dos sitios de una sola página, en español, pensados para mostrar en propuestas de diseño web. No procesan compras ni envían los formularios.
 
+## Enlaces públicos
+
+- Portafolio: https://raw.githack.com/atab70349-svg/demos-landings/main/index.html
+- AltoSur: https://raw.githack.com/atab70349-svg/demos-landings/main/altosur/index.html
+- SerenaSkin: https://raw.githack.com/atab70349-svg/demos-landings/main/serenaskin/index.html
+
 ## Sitios
 
 - [Inicio del portafolio](index.html)
